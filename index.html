@@ -10,7 +10,7 @@
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
   header { background:linear-gradient(135deg,var(--navy),var(--teal)); color:#fff; text-align:center; padding:56px 20px 70px; }
-  .avatar { width:96px; height:96px; border-radius:50%; background:#fff; color:var(--navy); font-size:36px; font-weight:700;
+  .avatar { width:96px; height:96px; border-radius:50%; object-fit:cover; border:3px solid #fff; display:block; margin:0 auto; background:#fff; color:var(--navy); font-size:36px; font-weight:700;
             display:flex; align-items:center; justify-content:center; margin:0 auto 16px; box-shadow:0 4px 14px rgba(0,0,0,.2); }
   h1 { margin:0; font-size:34px; }
   .role { margin:6px 0 2px; font-size:18px; opacity:.95; }
@@ -34,7 +34,7 @@
 </head>
 <body>
 <header>
-  <div class="avatar">KM</div>
+  <img class="avatar" src="photo.jpg" alt="Kevin Mandin">
   <h1>Kevin Mandin</h1>
   <div class="role">Accountant, Residential Property</div>
   <div class="loc">Richmond, BC, Canada</div>
