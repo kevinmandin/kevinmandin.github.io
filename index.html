@@ -482,7 +482,7 @@
     border-radius: 4px;
     background: var(--teal-soft);
   }
-  #about, #experience, #skills, #education { scroll-margin-top: 80px; }
+  #about, #experience, #skills, #education, #game { scroll-margin-top: 80px; }
   .lede { margin: 0; font-size: 1.05rem; color: var(--text); }
 
   /* ——— Experience accordion / timeline ——— */
@@ -720,6 +720,208 @@
   .hero::before, .hero::after { display: none; }
   .hero .hero-inner { position: relative; z-index: 2; }
   .hero h1, .hero .hello, .hero .role, .hero .loc { text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+
+  /* ——— Minesweeper game ——— */
+  #game {
+    --ms-gap: 6px;
+    --ms-cell-bg: #dcebec;
+    --ms-cell-edge: #a9c9cc;
+    --ms-cell-hi: rgba(255, 255, 255, 0.75);
+    --ms-open-bg: var(--surface-2);
+    --ms-open-line: var(--line);
+    --ms-boom: #e5484d;
+    --ms-n1: #1d5fd1;
+    --ms-n2: #1f8a4c;
+    --ms-n3: #d13438;
+    --ms-n4: #6b3fc4;
+    --ms-n5: #a8551a;
+    --ms-n6: #0f7a80;
+    --ms-n7: #1a2834;
+    --ms-n8: #5b6b78;
+  }
+  [data-theme="dark"] #game {
+    --ms-cell-bg: #26405a;
+    --ms-cell-edge: #0b1622;
+    --ms-cell-hi: rgba(255, 255, 255, 0.10);
+    --ms-open-bg: #0f1b29;
+    --ms-n1: #7fb3ff;
+    --ms-n2: #6fdc9a;
+    --ms-n3: #ff7b7f;
+    --ms-n4: #c3a6ff;
+    --ms-n5: #ffb27a;
+    --ms-n6: #4ec7cd;
+    --ms-n7: #e8eef3;
+    --ms-n8: #b7c4cf;
+  }
+  .ms-sr {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ms-intro { margin: -4px 0 18px; color: var(--muted); }
+  .ms-game {
+    width: min(100%, calc(5 * 52px + 4 * var(--ms-gap, 6px)));
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ms-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .ms-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 74px;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: var(--chip);
+    color: var(--chip-text);
+    font-weight: 700;
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  .ms-face {
+    appearance: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--line);
+    transition: transform .1s ease, box-shadow .1s ease;
+  }
+  .ms-face:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+  .ms-board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    gap: var(--ms-gap);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .ms-cell {
+    appearance: none;
+    -webkit-appearance: none;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--ms-cell-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: clamp(1rem, 5.2vw, 1.45rem);
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 var(--ms-cell-hi), 0 3px 0 var(--ms-cell-edge);
+    transition: transform .08s ease, box-shadow .08s ease, background-color .15s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  .ms-cell:hover:not(.is-open) { filter: brightness(1.04); }
+  .ms-cell:active:not(.is-open) {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 0 var(--ms-cell-hi), 0 1px 0 var(--ms-cell-edge);
+  }
+  .ms-cell:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .ms-cell.is-open {
+    background: var(--ms-open-bg);
+    border-color: var(--ms-open-line);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+    cursor: default;
+  }
+  .ms-cell[data-n="1"] { color: var(--ms-n1); }
+  .ms-cell[data-n="2"] { color: var(--ms-n2); }
+  .ms-cell[data-n="3"] { color: var(--ms-n3); }
+  .ms-cell[data-n="4"] { color: var(--ms-n4); }
+  .ms-cell[data-n="5"] { color: var(--ms-n5); }
+  .ms-cell[data-n="6"] { color: var(--ms-n6); }
+  .ms-cell[data-n="7"] { color: var(--ms-n7); }
+  .ms-cell[data-n="8"] { color: var(--ms-n8); }
+  .ms-cell.is-flag::before { content: "\1F6A9"; font-size: 1.15em; }
+  .ms-cell.is-mine::before { content: "\1F4A3"; font-size: 1.05em; }
+  .ms-cell.is-wrong::before { content: "\274C"; font-size: 0.95em; }
+  .ms-cell.is-boom {
+    background: var(--ms-boom);
+    border-color: var(--ms-boom);
+  }
+  .ms-board.is-over .ms-cell { cursor: default; }
+  .ms-tools { display: flex; justify-content: center; }
+  .ms-flag-toggle {
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    min-height: 42px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .ms-flag-toggle:hover { border-color: var(--teal-soft); color: var(--teal-soft); }
+  .ms-flag-toggle[aria-pressed="true"] {
+    background: var(--teal-soft);
+    border-color: var(--teal-soft);
+    color: #fff;
+  }
+  [data-theme="dark"] .ms-flag-toggle[aria-pressed="true"] { color: #0c1520; font-weight: 700; }
+  .ms-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .ms-result[hidden] { display: none; }
+  .ms-message { margin: 0; font-weight: 600; font-size: 1.05rem; }
+  .ms-message.is-win { color: var(--teal); }
+  .ms-message.is-lose { color: var(--ms-boom); }
+  [data-theme="dark"] .ms-message.is-lose { color: #ff7b7f; }
+  .ms-again {
+    appearance: none;
+    border: none;
+    background: var(--teal-soft);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 42px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  [data-theme="dark"] .ms-again { color: #0c1520; }
+  .ms-again:hover { filter: brightness(1.07); }
+  @media (max-width: 380px) {
+    .ms-game { --ms-gap: 5px; }
+    section.card#game { padding-left: 16px; padding-right: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -747,6 +949,7 @@
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
+      <a href="#game">Game</a>
     </nav>
   </div>
 </header>
@@ -914,6 +1117,26 @@
       </li>
     </ul>
   </section>
+
+  <section class="card reveal" id="game">
+    <h2>Play a quick game</h2>
+    <p class="ms-intro">5&times;5 Minesweeper with 4 hidden mines. Tap a square to open it; your first tap is always safe. To mark a mine, use Flag mode, right-click, or press and hold on a phone.</p>
+    <div class="ms-game" id="ms-game">
+      <div class="ms-status">
+        <div class="ms-counter" title="Mines left"><span aria-hidden="true">&#128163;</span> <span id="ms-mines" aria-live="polite">04</span><span class="ms-sr"> mines left</span></div>
+        <button type="button" class="ms-face" id="ms-reset" aria-label="Restart game">&#128522;</button>
+        <div class="ms-counter" title="Time"><span aria-hidden="true">&#9201;&#65039;</span> <span id="ms-time">000</span><span class="ms-sr"> seconds</span></div>
+      </div>
+      <div class="ms-board" id="ms-board" role="grid" aria-label="Minesweeper board, 5 by 5"></div>
+      <div class="ms-tools">
+        <button type="button" class="ms-flag-toggle" id="ms-flag-toggle" aria-pressed="false"><span aria-hidden="true">&#128681;</span> Flag mode: <span id="ms-flag-state">Off</span></button>
+      </div>
+      <div class="ms-result" id="ms-result" hidden>
+        <p class="ms-message" id="ms-message" role="status" aria-live="polite"></p>
+        <button type="button" class="ms-again" id="ms-again">Play again</button>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1056,6 +1279,291 @@
       window.scrollTo(0, Math.max(0, y));
     }
   }
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var SIZE = 5, MINES = 4, TOTAL = SIZE * SIZE;
+  var LONG_PRESS_MS = 400;
+  var board = document.getElementById('ms-board');
+  if (!board) return;
+  var minesEl = document.getElementById('ms-mines');
+  var timeEl = document.getElementById('ms-time');
+  var faceBtn = document.getElementById('ms-reset');
+  var flagBtn = document.getElementById('ms-flag-toggle');
+  var flagState = document.getElementById('ms-flag-state');
+  var resultEl = document.getElementById('ms-result');
+  var msgEl = document.getElementById('ms-message');
+  var againBtn = document.getElementById('ms-again');
+
+  var cells = [], buttons = [];
+  var state = 'ready'; // ready | playing | won | lost
+  var flagMode = false;
+  var seconds = 0, timerId = null;
+  var exploded = -1;
+
+  function neighbours(i) {
+    var r = Math.floor(i / SIZE), c = i % SIZE, out = [];
+    for (var dr = -1; dr <= 1; dr++) {
+      for (var dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        var rr = r + dr, cc = c + dc;
+        if (rr >= 0 && rr < SIZE && cc >= 0 && cc < SIZE) out.push(rr * SIZE + cc);
+      }
+    }
+    return out;
+  }
+
+  function pad(n, w) {
+    var neg = n < 0;
+    var t = String(Math.abs(n));
+    while (t.length < w) t = '0' + t;
+    return (neg ? '-' : '') + t;
+  }
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+  function startTimer() {
+    if (timerId) return;
+    timerId = setInterval(function () {
+      if (seconds < 999) seconds++;
+      timeEl.textContent = pad(seconds, 3);
+    }, 1000);
+  }
+
+  function over() { return state === 'won' || state === 'lost'; }
+
+  function flagsPlaced() {
+    var n = 0;
+    cells.forEach(function (c) { if (c.flag) n++; });
+    return n;
+  }
+
+  function cellLabel(i) {
+    var c = cells[i];
+    var where = 'Row ' + (Math.floor(i / SIZE) + 1) + ', column ' + (i % SIZE + 1);
+    if (c.open) {
+      if (c.mine) return where + (i === exploded ? ': mine you hit' : ': mine');
+      return where + (c.count ? ': ' + c.count + ' adjacent mine' + (c.count > 1 ? 's' : '') : ': empty');
+    }
+    if (state === 'lost' && c.flag && !c.mine) return where + ': wrong flag';
+    if (c.flag) return where + ': flagged';
+    return where + ': hidden';
+  }
+
+  function render() {
+    cells.forEach(function (c, i) {
+      var b = buttons[i];
+      var cls = 'ms-cell';
+      var text = '';
+      b.removeAttribute('data-n');
+      if (c.open) {
+        cls += ' is-open';
+        if (c.mine) {
+          cls += ' is-mine';
+          if (i === exploded) cls += ' is-boom';
+        } else if (c.count > 0) {
+          b.setAttribute('data-n', String(c.count));
+          text = String(c.count);
+        }
+      } else if (state === 'lost' && c.mine) {
+        cls += ' is-open is-mine';
+      } else if (state === 'lost' && c.flag && !c.mine) {
+        cls += ' is-open is-wrong';
+      } else if (c.flag) {
+        cls += ' is-flag';
+      }
+      b.className = cls;
+      b.textContent = text;
+      b.setAttribute('aria-label', cellLabel(i));
+      b.setAttribute('aria-disabled', over() ? 'true' : 'false');
+    });
+    board.classList.toggle('is-over', over());
+    minesEl.textContent = pad(MINES - flagsPlaced(), 2);
+    faceBtn.textContent = state === 'won' ? '\u{1F60E}' : state === 'lost' ? '\u{1F635}' : '\u{1F642}';
+  }
+
+  function showResult(kind, text) {
+    msgEl.textContent = text;
+    msgEl.className = 'ms-message is-' + kind;
+    resultEl.hidden = false;
+  }
+  function hideResult() {
+    resultEl.hidden = true;
+    msgEl.textContent = '';
+  }
+
+  function placeMines(safe) {
+    var pool = [];
+    for (var i = 0; i < TOTAL; i++) if (i !== safe) pool.push(i);
+    for (var k = pool.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = pool[k]; pool[k] = pool[j]; pool[j] = t;
+    }
+    for (var m = 0; m < MINES; m++) cells[pool[m]].mine = true;
+    cells.forEach(function (c, i) {
+      c.count = c.mine ? 0 : neighbours(i).filter(function (n) { return cells[n].mine; }).length;
+    });
+  }
+
+  function openCell(i) {
+    var stack = [i];
+    while (stack.length) {
+      var k = stack.pop();
+      var c = cells[k];
+      if (c.open || c.flag) continue;
+      c.open = true;
+      if (c.count === 0 && !c.mine) {
+        neighbours(k).forEach(function (n) {
+          if (!cells[n].open && !cells[n].flag && !cells[n].mine) stack.push(n);
+        });
+      }
+    }
+  }
+
+  function checkWin() {
+    var opened = cells.filter(function (c) { return c.open && !c.mine; }).length;
+    if (opened === TOTAL - MINES) {
+      state = 'won';
+      stopTimer();
+      cells.forEach(function (c) { if (c.mine) c.flag = true; });
+      render();
+      showResult('win', 'You win! All safe squares cleared in ' + seconds + 's.');
+    }
+  }
+
+  function reveal(i) {
+    if (over()) return;
+    var c = cells[i];
+    if (c.open || c.flag) return;
+    if (state === 'ready') {
+      placeMines(i);
+      state = 'playing';
+      startTimer();
+    }
+    if (c.mine) {
+      state = 'lost';
+      exploded = i;
+      c.open = true;
+      stopTimer();
+      render();
+      showResult('lose', 'Boom! You hit a mine. Try again?');
+      return;
+    }
+    openCell(i);
+    render();
+    checkWin();
+  }
+
+  function toggleFlag(i) {
+    if (over()) return;
+    var c = cells[i];
+    if (c.open) return;
+    c.flag = !c.flag;
+    render();
+  }
+
+  function reset() {
+    stopTimer();
+    cells = [];
+    for (var i = 0; i < TOTAL; i++) cells.push({ mine: false, open: false, flag: false, count: 0 });
+    state = 'ready';
+    seconds = 0;
+    exploded = -1;
+    timeEl.textContent = '000';
+    hideResult();
+    render();
+  }
+
+  function setFlagMode(on) {
+    flagMode = !!on;
+    flagBtn.setAttribute('aria-pressed', flagMode ? 'true' : 'false');
+    flagState.textContent = flagMode ? 'On' : 'Off';
+  }
+
+  // Build the board
+  for (var r = 0; r < SIZE; r++) {
+    var row = document.createElement('div');
+    row.setAttribute('role', 'row');
+    row.style.display = 'contents';
+    for (var cc = 0; cc < SIZE; cc++) {
+      (function (i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ms-cell';
+        b.setAttribute('role', 'gridcell');
+        b.dataset.index = String(i);
+        row.appendChild(b);
+        buttons.push(b);
+
+        var pressTimer = null, longFired = false, longPressAt = 0, sx = 0, sy = 0;
+        function cancelPress() {
+          if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+        }
+
+        b.addEventListener('pointerdown', function (e) {
+          longFired = false;
+          if (e.pointerType === 'mouse') return; // right-click handled by contextmenu
+          sx = e.clientX; sy = e.clientY;
+          cancelPress();
+          pressTimer = setTimeout(function () {
+            pressTimer = null;
+            longFired = true;
+            longPressAt = Date.now();
+            toggleFlag(i);
+          }, LONG_PRESS_MS);
+        });
+        b.addEventListener('pointermove', function (e) {
+          if (pressTimer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) cancelPress();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (ev) {
+          b.addEventListener(ev, cancelPress);
+        });
+        b.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+          cancelPress();
+          // A touch long-press may also raise contextmenu: don't flag twice.
+          if (longPressAt && Date.now() - longPressAt < 1500) { longPressAt = 0; return; }
+          toggleFlag(i);
+        });
+        b.addEventListener('click', function (e) {
+          if (longFired) { longFired = false; e.preventDefault(); return; }
+          if (flagMode) toggleFlag(i);
+          else reveal(i);
+        });
+        b.addEventListener('keydown', function (e) {
+          if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFlag(i); }
+        });
+      })(r * SIZE + cc);
+    }
+    board.appendChild(row);
+  }
+
+  flagBtn.addEventListener('click', function () { setFlagMode(!flagMode); });
+  faceBtn.addEventListener('click', reset);
+  againBtn.addEventListener('click', function () {
+    reset();
+    if (buttons[12]) buttons[12].focus({ preventScroll: true });
+  });
+
+  reset();
+  setFlagMode(false);
+
+  // Small debug/test hook (read-only snapshot + actions), used for automated checks.
+  window.__msTest = {
+    snapshot: function () {
+      return {
+        state: state, seconds: seconds, flagMode: flagMode,
+        mines: cells.map(function (c) { return c.mine; }),
+        open: cells.map(function (c) { return c.open; }),
+        flags: cells.map(function (c) { return c.flag; }),
+        counts: cells.map(function (c) { return c.count; }),
+        exploded: exploded
+      };
+    }
+  };
 })();
 </script>
 </body>
