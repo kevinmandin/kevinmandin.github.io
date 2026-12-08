@@ -264,8 +264,42 @@
     pointer-events: none;
     background: rgba(255, 255, 255, 0.07);
   }
-  .hero::before { width: 420px; height: 420px; top: -160px; right: -80px; }
-  .hero::after { width: 280px; height: 280px; bottom: -120px; left: -80px; }
+  .hero::before { width: 420px; height: 420px; top: -160px; right: -80px; animation: float-a 14s ease-in-out infinite alternate; }
+  .hero::after { width: 280px; height: 280px; bottom: -120px; left: -80px; animation: float-b 11s ease-in-out infinite alternate; }
+  .hero {
+    background-size: 220% 220%;
+    animation: hero-shift 18s ease-in-out infinite alternate;
+  }
+  @keyframes hero-shift {
+    0% { background-position: 0% 30%; }
+    100% { background-position: 100% 70%; }
+  }
+  @keyframes float-a {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-90px, 70px) scale(1.15); }
+  }
+  @keyframes float-b {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(110px, -50px) scale(1.25); }
+  }
+  /* Moving page background */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 25%, color-mix(in srgb, var(--teal-soft) 22%, transparent) 0, transparent 32%),
+      radial-gradient(circle at 80% 35%, color-mix(in srgb, #3b82f6 16%, transparent) 0, transparent 30%),
+      radial-gradient(circle at 45% 80%, color-mix(in srgb, var(--teal-soft) 16%, transparent) 0, transparent 34%);
+    animation: page-drift 26s ease-in-out infinite alternate;
+  }
+  @keyframes page-drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(6%, -4%) rotate(8deg); }
+    100% { transform: translate(-5%, 5%) rotate(-6deg); }
+  }
   .hero-inner {
     position: relative;
     max-width: 1080px;
@@ -672,6 +706,7 @@
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .btn, .chevron, .hamburger .hb, .hamburger .hb::before, .hamburger .hb::after { transition: none; }
+    .hero, .hero::before, .hero::after, body::before { animation: none; }
   }
 </style>
 </head>
