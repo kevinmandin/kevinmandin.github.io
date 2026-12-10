@@ -3,7 +3,7 @@
    - Icons, photo, maple leaf background: cache-first (from precache).
    - skyline.mp4 (and any range request) is never cached; it always goes to the network.
    Bump CACHE_VERSION whenever cached files change. */
-var CACHE_VERSION = 'km-pwa-v4';
+var CACHE_VERSION = 'km-pwa-v5';
 var CACHE_NAME = 'km-site-' + CACHE_VERSION;
 var OFFLINE_PAGE = '/index.html';
 
@@ -101,6 +101,7 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;               // fonts etc.: untouched
   if (request.headers.has('range')) return;                      // video range requests: network
   if (/\.(mp4|webm|mov|m4v)$/i.test(url.pathname)) return;        // never cache the skyline video
+  if (/\.xlsx$/i.test(url.pathname)) return;                     // spreadsheets: network, never the page cache
 
   if (isHtmlRequest(request, url)) {
     event.respondWith(networkFirst(request));
