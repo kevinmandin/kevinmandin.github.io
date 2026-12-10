@@ -1,0 +1,43 @@
+---
+description: Editing rules for Kevin Mandin's static GitHub Pages profile site
+alwaysApply: true
+---
+
+# Kevin Mandin site
+
+This repository is a static GitHub Pages site served from the root of `main`. Keep it that way.
+
+## Static site, no build step
+
+- Edit the files in the repo root. `index.html` is the whole page: CSS and JavaScript stay inline.
+- Do not add a bundler, framework, package manifest, or build step. A push to `main` publishes the site through GitHub Pages.
+
+## Privacy
+
+Never put Kevin's home address, phone number, or email address on the page or in the source. The city line "Richmond, BC, Canada" is public profile text and may stay.
+
+The Connect with me form posts to FormSubmit through a random alias (`ENDPOINT` in `index.html`). Keep that alias. Do not replace it with an email address, and do not add Kevin's email next to it.
+
+## Existing features
+
+Keep the current site behavior intact unless the task asks to change it. That includes:
+
+- Hero background video `skyline.mp4` with poster `skyline-poster.jpg`
+- Headshot `photo.jpg`
+- LinkedIn, Instagram, and X links
+- Profile sections (about, experience, skills, education) and the light/dark theme toggle
+- 5×5 Minesweeper section `#game`
+- Install app button and the iOS Add to Home Screen hint
+- Connect with me popup (FormSubmit; a successful submit hides it, Skip hides it for 7 days)
+
+Do not delete backup or preview files if any are added later. None are in the repo today.
+
+## Service worker cache
+
+When a cached file changes, bump `CACHE_VERSION` in `sw.js` in the same change.
+
+Cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `skyline-poster.jpg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, and `manifest.webmanifest`. `skyline.mp4` is not cached. A docs-only edit does not need a version bump.
+
+## Verify
+
+After a change that can affect the page, open `index.html` in a browser and check the console for errors before finishing.
