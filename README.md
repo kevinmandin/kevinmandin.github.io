@@ -8,7 +8,7 @@ Everything a visitor sees is in `index.html`: one page, with its CSS and JavaScr
 
 The page includes:
 
-- A hero whose background is the looping video `skyline.mp4`. The still image `skyline-poster.jpg` is the video poster, shown until the video can play.
+- A hero whose background is a full-bleed photo of bananas, `bananas.jpg`, with a warm scrim so the white title stays readable. `skyline.mp4` and `skyline-poster.jpg` are still in the repo and are not shown.
 - A headshot, `photo.jpg`.
 - Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), and [X](https://x.com/kevmandin).
 - Profile sections for quick facts, About, Experience, Skills, and Education, plus a light/dark theme toggle (the choice is stored in `localStorage` as `km-theme`).
@@ -34,15 +34,15 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 `sw.js` treats requests like this:
 
 - Navigations and HTML are network-first, and fall back to the cached `index.html` when offline.
-- `photo.jpg`, `skyline-poster.jpg`, and the icons are cache-first. They are precached on install, along with `index.html` and `manifest.webmanifest`.
+- `photo.jpg`, `bananas.jpg`, and the icons are cache-first. They are precached on install, along with `index.html` and `manifest.webmanifest`.
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v2`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `skyline-poster.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `skyline.mp4`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v3`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
-`photo.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are the media the hero uses.
+`photo.jpg` is the headshot. `bananas.jpg` is the hero background. `skyline.mp4` and `skyline-poster.jpg` remain from the previous hero and are not used by the page.
 
 There are no backup copies, draft pages, or preview HTML files in the repository. The git history only contains the live page and its assets.
 
