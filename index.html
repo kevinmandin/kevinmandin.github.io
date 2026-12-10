@@ -955,6 +955,170 @@
     vertical-align: -2px;
     margin: 0 2px;
   }
+  /* ——— "Connect with me" popup ——— */
+  .cm-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    background: rgba(6, 18, 32, 0.62);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity .28s ease;
+    overflow-y: auto;
+  }
+  .cm-overlay[hidden] { display: none !important; }
+  .cm-overlay.is-open { opacity: 1; }
+  .cm-dialog {
+    position: relative;
+    width: 100%; max-width: 420px;
+    margin: auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    transform: translateY(18px) scale(.96);
+    transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+    outline: none;
+  }
+  .cm-overlay.is-open .cm-dialog { transform: none; }
+  .cm-head {
+    position: relative;
+    padding: 26px 26px 22px;
+    background: linear-gradient(135deg, #0f2a44 0%, #143b57 55%, #0f7a80 100%);
+    color: #ffffff;
+  }
+  .cm-head::after {
+    content: "";
+    position: absolute; right: -40px; top: -50px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  .cm-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 12px;
+  }
+  .cm-icon svg { width: 24px; height: 24px; }
+  .cm-title {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+  .cm-sub { margin: 0; font-size: 0.98rem; color: rgba(255, 255, 255, 0.86); }
+  .cm-close {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+  .cm-close:hover { background: rgba(255, 255, 255, 0.26); }
+  .cm-close:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+  .cm-close svg { width: 18px; height: 18px; }
+  .cm-body { padding: 22px 26px 24px; }
+  .cm-field { margin-bottom: 14px; }
+  .cm-field label {
+    display: block; margin-bottom: 6px;
+    font-weight: 600; font-size: 0.92rem; color: var(--navy);
+  }
+  .cm-field input[type="text"], .cm-field input[type="email"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    font: inherit; font-size: 1rem;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .cm-field input:focus {
+    border-color: var(--teal-soft);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal-soft) 22%, transparent);
+  }
+  .cm-field input[aria-invalid="true"] { border-color: #c0392b; }
+  .cm-error {
+    margin: 5px 0 0; min-height: 0;
+    font-size: 0.86rem; color: #c0392b;
+  }
+  .cm-error:empty { display: none; }
+  [data-theme="dark"] .cm-error { color: #ff8a80; }
+  [data-theme="dark"] .cm-field input[aria-invalid="true"] { border-color: #ff8a80; }
+  .cm-honey { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+  .cm-status {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    background: #fdecea; color: #8e2419;
+    border: 1px solid #f5c6c0;
+  }
+  .cm-status[hidden] { display: none; }
+  [data-theme="dark"] .cm-status { background: #3a1d1d; color: #ffb4ac; border-color: #6b2b2b; }
+  .cm-actions { display: flex; gap: 10px; margin-top: 6px; }
+  .cm-btn {
+    flex: 1 1 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 10px 18px;
+    border-radius: 999px;
+    font: inherit; font-weight: 600; font-size: 1rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .cm-btn:hover { transform: translateY(-1px); }
+  .cm-btn:disabled { opacity: .7; cursor: progress; transform: none; }
+  .cm-btn-primary {
+    background: #0f7a80; color: #ffffff;
+    box-shadow: 0 6px 18px rgba(15, 122, 128, 0.3);
+  }
+  .cm-btn-primary:hover { background: #0c686d; }
+  .cm-btn-skip {
+    background: transparent; color: var(--navy);
+    border-color: color-mix(in srgb, var(--navy) 28%, transparent);
+    flex: 0 0 34%;
+  }
+  .cm-btn-skip:hover { background: var(--bg-accent); }
+  .cm-note { margin: 14px 0 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+  .cm-spinner {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.4); border-top-color: #ffffff;
+    animation: cm-spin .8s linear infinite;
+  }
+  @keyframes cm-spin { to { transform: rotate(360deg); } }
+  .cm-thanks { padding: 34px 26px 30px; text-align: center; }
+  .cm-thanks[hidden], .cm-form-wrap[hidden] { display: none !important; }
+  .cm-check {
+    width: 68px; height: 68px; margin: 0 auto 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--chip); color: var(--chip-text);
+    animation: cm-pop .45s cubic-bezier(.2, .9, .3, 1.3);
+  }
+  .cm-check svg { width: 34px; height: 34px; }
+  @keyframes cm-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .cm-thanks h2 { margin: 0 0 8px; font-size: 1.6rem; }
+  .cm-thanks p { margin: 0 0 20px; color: var(--muted); }
+  .cm-thanks .cm-btn { width: 100%; }
+  body.cm-lock { overflow: hidden; }
+  @media (max-width: 420px) {
+    .cm-head { padding: 22px 20px 18px; }
+    .cm-title { font-size: 1.5rem; }
+    .cm-body { padding: 18px 20px 20px; }
+    .cm-actions { flex-direction: column-reverse; }
+    .cm-btn-skip { flex: 1 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cm-overlay, .cm-dialog { transition: none; }
+    .cm-spinner { animation-duration: 1.6s; }
+  }
 </style>
 </head>
 <body>
@@ -1666,6 +1830,272 @@
     var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
     if (isSafari) iosHint.hidden = false;
   }
+})();
+</script>
+<!-- "Connect with me" popup (shown once per visitor; see script below) -->
+<div class="cm-overlay" id="cm-overlay" hidden>
+  <div class="cm-dialog" id="cm-dialog" role="dialog" aria-modal="true" aria-labelledby="cm-title" aria-describedby="cm-sub" tabindex="-1">
+    <div class="cm-head">
+      <button type="button" class="cm-close" id="cm-close" aria-label="Close and skip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="cm-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 20l1.1-4.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+      </div>
+      <h2 class="cm-title" id="cm-title">Connect with me</h2>
+      <p class="cm-sub" id="cm-sub">Leave your name and email, and I&rsquo;ll get in touch with you soon.</p>
+    </div>
+
+    <div class="cm-form-wrap" id="cm-form-wrap">
+      <form class="cm-body" id="cm-form" novalidate>
+        <p class="cm-status" id="cm-status" role="alert" hidden></p>
+        <div class="cm-field">
+          <label for="cm-name">Name</label>
+          <input type="text" id="cm-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="cm-name-error">
+          <p class="cm-error" id="cm-name-error"></p>
+        </div>
+        <div class="cm-field">
+          <label for="cm-email">Email</label>
+          <input type="email" id="cm-email" name="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="cm-email-error">
+          <p class="cm-error" id="cm-email-error"></p>
+        </div>
+        <div class="cm-honey" aria-hidden="true">
+          <label for="cm-honey">Leave this field empty</label>
+          <input type="text" id="cm-honey" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="cm-actions">
+          <button type="button" class="cm-btn cm-btn-skip" id="cm-skip">Skip</button>
+          <button type="submit" class="cm-btn cm-btn-primary" id="cm-submit"><span id="cm-submit-label">Connect</span></button>
+        </div>
+        <p class="cm-note">Your details go only to Kevin. No spam, ever.</p>
+      </form>
+    </div>
+
+    <div class="cm-thanks" id="cm-thanks" hidden role="status" aria-live="polite">
+      <div class="cm-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2 id="cm-thanks-title">Thank you<span id="cm-thanks-name"></span>!</h2>
+      <p>Your details were sent to Kevin. He&rsquo;ll be in touch soon.</p>
+      <button type="button" class="cm-btn cm-btn-primary" id="cm-done">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* "Connect with me" popup */
+(function () {
+  'use strict';
+
+  // =====================================================================
+  //  ENDPOINT: where submissions are sent (a FormSubmit random alias, so
+  //  Kevin's email address never appears in this public page).
+  //  >>> PUT THE FORMSUBMIT ALIAS HERE once the form is activated: <<<
+  var ENDPOINT = 'https://formsubmit.co/ajax/7bc746f54cfe7910c4998fe4553ac33e';
+  // =====================================================================
+
+  var DELAY_MS = 1500;                 // wait after page load before showing
+  var SKIP_DAYS = 7;                   // after Skip, hide for this many days
+  var THANKS_MS = 4000;                // auto-close after thank-you
+  var KEY_SUBMITTED = 'km-connect-submitted';
+  var KEY_SKIPPED = 'km-connect-skipped-at';
+
+  var overlay = document.getElementById('cm-overlay');
+  if (!overlay) return;
+  var dialog = document.getElementById('cm-dialog');
+  var form = document.getElementById('cm-form');
+  var formWrap = document.getElementById('cm-form-wrap');
+  var thanks = document.getElementById('cm-thanks');
+  var thanksName = document.getElementById('cm-thanks-name');
+  var nameInput = document.getElementById('cm-name');
+  var emailInput = document.getElementById('cm-email');
+  var honey = document.getElementById('cm-honey');
+  var nameErr = document.getElementById('cm-name-error');
+  var emailErr = document.getElementById('cm-email-error');
+  var statusEl = document.getElementById('cm-status');
+  var submitBtn = document.getElementById('cm-submit');
+  var submitLabel = document.getElementById('cm-submit-label');
+  var lastFocus = null;
+  var isOpen = false;
+  var sending = false;
+  var thanksTimer = null;
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  function shouldShow() {
+    if (lsGet(KEY_SUBMITTED) === '1') return false;
+    var skipped = parseInt(lsGet(KEY_SKIPPED) || '0', 10);
+    if (skipped && (Date.now() - skipped) < SKIP_DAYS * 24 * 60 * 60 * 1000) return false;
+    return true;
+  }
+
+  function focusables() {
+    var nodes = dialog.querySelectorAll('button, input, a[href], [tabindex]:not([tabindex="-1"])');
+    return Array.prototype.filter.call(nodes, function (el) {
+      if (el.disabled || el.tabIndex < 0) return false;
+      if (el.closest('[hidden]') || el.closest('.cm-honey')) return false;
+      return true;
+    });
+  }
+
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.classList.add('cm-lock');
+    // next frame so the CSS transition runs
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { overlay.classList.add('is-open'); });
+    });
+    setTimeout(function () {
+      try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
+    }, 350);
+  }
+
+  function close(reason) {
+    if (!isOpen) return;
+    isOpen = false;
+    if (thanksTimer) { clearTimeout(thanksTimer); thanksTimer = null; }
+    if (reason === 'skip') lsSet(KEY_SKIPPED, String(Date.now()));
+    overlay.classList.remove('is-open');
+    document.body.classList.remove('cm-lock');
+    setTimeout(function () { if (!isOpen) overlay.hidden = true; }, 300);
+    if (lastFocus && lastFocus.focus && lastFocus !== document.body) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  document.getElementById('cm-skip').addEventListener('click', function () { close('skip'); });
+  document.getElementById('cm-close').addEventListener('click', function () {
+    close(thanks.hidden ? 'skip' : 'done');
+  });
+  document.getElementById('cm-done').addEventListener('click', function () { close('done'); });
+  overlay.addEventListener('mousedown', function (e) {
+    if (e.target === overlay) close(thanks.hidden ? 'skip' : 'done');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(thanks.hidden ? 'skip' : 'done'); return; }
+    if (e.key === 'Tab') {
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      var active = document.activeElement;
+      if (!dialog.contains(active) || active === dialog) {
+        e.preventDefault(); (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  function setError(input, errEl, msg) {
+    errEl.textContent = msg || '';
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function validate() {
+    var ok = true, firstBad = null;
+    var n = nameInput.value.trim();
+    var em = emailInput.value.trim();
+    if (!n) { setError(nameInput, nameErr, 'Please enter your name.'); ok = false; firstBad = firstBad || nameInput; }
+    else if (n.length < 2) { setError(nameInput, nameErr, 'Please enter your full name.'); ok = false; firstBad = firstBad || nameInput; }
+    else setError(nameInput, nameErr, '');
+    if (!em) { setError(emailInput, emailErr, 'Please enter your email.'); ok = false; firstBad = firstBad || emailInput; }
+    else if (!validEmail(em)) { setError(emailInput, emailErr, 'Please enter a valid email address.'); ok = false; firstBad = firstBad || emailInput; }
+    else setError(emailInput, emailErr, '');
+    if (firstBad) firstBad.focus();
+    return ok;
+  }
+  nameInput.addEventListener('input', function () { if (nameInput.getAttribute('aria-invalid')) setError(nameInput, nameErr, ''); });
+  emailInput.addEventListener('input', function () { if (emailInput.getAttribute('aria-invalid')) setError(emailInput, emailErr, ''); });
+
+  function showStatus(msg) { statusEl.textContent = msg; statusEl.hidden = !msg; }
+  function setSending(on) {
+    sending = on;
+    submitBtn.disabled = on;
+    submitLabel.innerHTML = on ? '<span class="cm-spinner" aria-hidden="true"></span> Sending&hellip;' : 'Connect';
+  }
+
+  function showThanks(name) {
+    var first = (name || '').trim().split(/\s+/)[0] || '';
+    thanksName.textContent = first ? ', ' + first : '';
+    formWrap.hidden = true;
+    thanks.hidden = false;
+    dialog.setAttribute('aria-labelledby', 'cm-thanks-title');
+    dialog.removeAttribute('aria-describedby');
+    var done = document.getElementById('cm-done');
+    try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
+    thanksTimer = setTimeout(function () { close('done'); }, THANKS_MS);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    showStatus('');
+    if (!validate()) return;
+
+    var name = nameInput.value.trim();
+    var email = emailInput.value.trim();
+
+    // Honeypot filled = bot. Pretend success, send nothing.
+    if (honey && honey.value) { lsSet(KEY_SUBMITTED, '1'); showThanks(name); return; }
+
+    if (ENDPOINT.indexOf('REPLACE_WITH_') !== -1) {
+      showStatus('Sorry, we couldn\u2019t send your details right now. Please try again later, or reach out on LinkedIn, Instagram or X.');
+      return;
+    }
+
+    setSending(true);
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timeout = setTimeout(function () { if (controller) controller.abort(); }, 15000);
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        _subject: 'New connection from your website',
+        _template: 'table',
+        _captcha: 'false',
+        _honey: ''
+      }),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        var ok = res.ok && (data.success === true || data.success === 'true');
+        if (!ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
+        return data;
+      });
+    }).then(function () {
+      clearTimeout(timeout);
+      setSending(false);
+      lsSet(KEY_SUBMITTED, '1');
+      showThanks(name);
+    }).catch(function () {
+      clearTimeout(timeout);
+      setSending(false);
+      showStatus('Sorry, something went wrong and your details weren\u2019t sent. Please check your connection and try again.');
+    });
+  });
+
+  // Auto-show once per visitor (rules above), ~1.5s after load.
+  if (shouldShow()) {
+    var start = function () { setTimeout(function () { if (shouldShow()) open(); }, DELAY_MS); };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+  }
+
+  // Small test/debug hook (harmless): window.__cmPopup.open()
+  window.__cmPopup = { open: open, close: close };
 })();
 </script>
 </body>
