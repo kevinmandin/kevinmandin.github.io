@@ -22,7 +22,7 @@ The Connect with me form posts to FormSubmit through a random alias (`ENDPOINT` 
 
 Keep the current site behavior intact unless the task asks to change it. That includes:
 
-- Hero background photo `bananas.jpg` (the page wash is banana gold). `skyline.mp4` and `skyline-poster.jpg` stay in the repo and are not shown; do not delete them unless asked
+- Hero background photo `maple-leaf.jpg` (the page wash is maple red). `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` stay in the repo and are not shown; do not delete them unless asked
 - Headshot `photo.jpg`
 - LinkedIn, Instagram, and X links
 - Profile sections (about, experience, skills, education) and the light/dark theme toggle
@@ -36,7 +36,7 @@ Do not delete backup or preview files if any are added later. None are in the re
 
 When a cached file changes, bump `CACHE_VERSION` in `sw.js` in the same change.
 
-Cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas.jpg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, and `manifest.webmanifest`. `skyline.mp4` is not cached. A docs-only edit does not need a version bump.
+Cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `maple-leaf.jpg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, and `manifest.webmanifest`. `skyline.mp4` is not cached. A docs-only edit does not need a version bump.
 
 ## Verify
 
