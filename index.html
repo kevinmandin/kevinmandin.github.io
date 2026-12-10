@@ -258,6 +258,96 @@
     }
   }
 
+  /* Free backtest downloads. Lives in the existing header. */
+  .downloads {
+    position: relative;
+    flex: 1 0 100%;
+    order: 4;
+    padding: 0 0 10px;
+  }
+  .downloads-toggle {
+    appearance: none;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--bg-accent);
+    color: var(--navy);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .downloads-toggle:hover { color: var(--teal-soft); }
+  .downloads-chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+    flex: 0 0 auto;
+  }
+  .downloads-toggle[aria-expanded="true"] .downloads-chevron {
+    transform: rotate(225deg) translate(-1px, -1px);
+  }
+  .downloads-menu {
+    margin-top: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .downloads-menu[hidden] { display: none; }
+  .downloads-note {
+    margin: 0;
+    padding: 6px 12px 8px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .downloads-menu a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: 10px;
+  }
+  .downloads-menu a:hover { background: var(--bg-accent); color: var(--teal-soft); }
+
+  @media (min-width: 800px) {
+    .downloads {
+      flex: 0 0 auto;
+      order: 3;
+      padding: 0;
+    }
+    .nav-end { order: 4; }
+    .downloads-toggle {
+      width: auto;
+      min-height: 40px;
+    }
+    .downloads-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 320px;
+      z-index: 2;
+      margin-top: 0;
+    }
+  }
+
   /* ——— Hero ——— */
   .hero {
     position: relative;
@@ -715,7 +805,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .btn, .chevron, .hamburger .hb, .hamburger .hb::before, .hamburger .hb::after { transition: none; }
+    .btn, .chevron, .downloads-chevron, .hamburger .hb, .hamburger .hb::before, .hamburger .hb::after { transition: none; }
   }
   /* Maple leaf hero background */
   .hero-video {
@@ -1148,6 +1238,21 @@
       <a href="#education">Education</a>
       <a href="#game">Game</a>
     </nav>
+    <nav class="downloads" id="downloads" aria-label="Free backtests">
+      <button type="button" class="downloads-toggle" id="downloads-toggle" aria-expanded="false" aria-controls="downloads-menu">
+        Free backtests
+        <span class="downloads-chevron" aria-hidden="true"></span>
+      </button>
+      <div id="downloads-menu" class="downloads-menu" hidden>
+        <p class="downloads-note">Free Excel files of backtested profitable trades. No account.</p>
+        <a href="/downloads/oanda-gold-trades.xlsx" download="oanda-gold-trades.xlsx">Oanda gold trades</a>
+        <a href="/downloads/gold-trend-pullback.xlsx" download="gold-trend-pullback.xlsx">Gold trend pullback</a>
+        <a href="/downloads/gold-backtest-round-2.xlsx" download="gold-backtest-round-2.xlsx">Gold backtest round 2</a>
+        <a href="/downloads/gold-backtest-round-2-1.xlsx" download="gold-backtest-round-2-1.xlsx">Gold backtest round 2 (1)</a>
+        <a href="/downloads/gold-backtest-round-2-2.xlsx" download="gold-backtest-round-2-2.xlsx">Gold backtest round 2 (2)</a>
+        <a href="/downloads/eurusd-london-breakout.xlsx" download="eurusd-london-breakout.xlsx">EURUSD London breakout</a>
+      </div>
+    </nav>
   </div>
 </header>
 
@@ -1353,6 +1458,9 @@
   var menu = document.getElementById('nav-menu');
   var themeBtn = document.getElementById('theme-toggle');
   var toTop = document.getElementById('to-top');
+  var downloads = document.getElementById('downloads');
+  var downloadsBtn = document.getElementById('downloads-toggle');
+  var downloadsMenu = document.getElementById('downloads-menu');
   var desktopQuery = window.matchMedia('(min-width: 800px)');
 
   function isDesktop() { return desktopQuery.matches; }
@@ -1364,8 +1472,25 @@
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
 
+  function setDownloads(open) {
+    downloadsMenu.hidden = !open;
+    downloadsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   menuBtn.addEventListener('click', function () {
-    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+    var open = menuBtn.getAttribute('aria-expanded') !== 'true';
+    setMenu(open);
+    if (open) setDownloads(false);
+  });
+
+  downloadsBtn.addEventListener('click', function () {
+    var open = downloadsBtn.getAttribute('aria-expanded') !== 'true';
+    setDownloads(open);
+    if (open) setMenu(false);
+  });
+
+  downloadsMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setDownloads(false); });
   });
 
   menu.querySelectorAll('a').forEach(function (link) {
@@ -1373,15 +1498,21 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if (menuBtn.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        menuBtn.focus();
-      }
+    if (e.key !== 'Escape') return;
+    if (downloadsBtn.getAttribute('aria-expanded') === 'true') {
+      setDownloads(false);
+      downloadsBtn.focus();
+    }
+    if (menuBtn.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuBtn.focus();
     }
   });
 
   document.addEventListener('click', function (e) {
+    if (downloadsBtn.getAttribute('aria-expanded') === 'true' && !downloads.contains(e.target)) {
+      setDownloads(false);
+    }
     if (menuBtn.getAttribute('aria-expanded') !== 'true') return;
     if (!document.getElementById('site-header').contains(e.target)) setMenu(false);
   });
