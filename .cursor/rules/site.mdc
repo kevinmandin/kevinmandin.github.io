@@ -25,6 +25,7 @@ Keep the current site behavior intact unless the task asks to change it. That in
 - Hero background photo `ocean.jpg` (the page wash is a pale ocean in light mode and a deep ocean in dark mode). `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` stay in the repo and are not shown; do not delete them unless asked
 - Headshot `photo.jpg`
 - LinkedIn, Instagram, and X links
+- Connect on Discord button. The invite lives in `DISCORD_URL` in `index.html`. An empty value shows “Discord coming soon” and does not navigate
 - Profile sections (about, experience, skills, education) and the light/dark theme toggle
 - Install app button and the iOS Add to Home Screen hint
 - Connect with me popup (FormSubmit; a successful submit hides it, Skip hides it for 7 days)

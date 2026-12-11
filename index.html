@@ -508,8 +508,39 @@
   }
   .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
   .btn svg { width: 18px; height: 18px; }
+  .btn-discord,
+  .btn-discord:visited {
+    background: #5865F2;
+    color: #ffffff;
+    border-color: #5865F2;
+    box-shadow: 0 4px 14px rgba(88, 101, 242, 0.38);
+  }
+  .btn-discord:hover {
+    background: #4752C4;
+    color: #ffffff;
+    border-color: #4752C4;
+  }
+  .discord-soon {
+    flex: 1 0 100%;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+  .discord-soon span {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f2a44;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  }
+  .discord-soon[hidden] { display: none !important; }
 
   @media (min-width: 800px) {
+    .discord-soon { justify-content: flex-start; }
     .hero-inner {
       flex-direction: row;
       text-align: left;
@@ -1088,6 +1119,12 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           X
         </a>
+        <!-- Paste Kevin's Discord invite or server link into DISCORD_URL at the top of the page script. Leave that string empty until the link is ready. -->
+        <a class="btn btn-discord" id="discord-link" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.1 16.1 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.79 2.02-1.8 2.02zm6.97 0c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.8 2.02-1.8 2.02z"/></svg>
+          Connect on Discord
+        </a>
+        <p class="discord-soon" id="discord-soon" role="status" hidden><span>Discord coming soon</span></p>
         <button type="button" class="btn btn-ghost btn-install" id="install-app" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Install app
@@ -1237,6 +1274,75 @@
 
 <script>
 (function () {
+  // =====================================================================
+  //  DISCORD_URL: paste Kevin's Discord invite or server link here
+  //  (for example https://discord.gg/...). Leave this as an empty string
+  //  until the link is ready. While it is empty, Connect on Discord shows
+  //  "Discord coming soon" and does not navigate. A real http(s) URL opens
+  //  in a new tab.
+  var DISCORD_URL = '';
+  // =====================================================================
+
+  var discordLink = document.getElementById('discord-link');
+  var discordSoon = document.getElementById('discord-soon');
+  var discordSoonTimer = null;
+
+  function readyDiscordUrl(value) {
+    var url = (value == null ? '' : String(value)).trim();
+    if (!url || url === '#') return '';
+    try {
+      var parsed = new URL(url);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+      if (!parsed.hostname || parsed.hostname.indexOf('.') === -1) return '';
+      return parsed.href;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function hideDiscordSoon() {
+    if (discordSoonTimer) clearTimeout(discordSoonTimer);
+    discordSoonTimer = null;
+    if (discordSoon) discordSoon.hidden = true;
+  }
+
+  function showDiscordSoon() {
+    if (!discordSoon) return;
+    discordSoon.hidden = false;
+    if (discordSoonTimer) clearTimeout(discordSoonTimer);
+    discordSoonTimer = setTimeout(hideDiscordSoon, 4000);
+  }
+
+  if (discordLink) {
+    var discordReady = readyDiscordUrl(DISCORD_URL);
+    if (discordReady) {
+      discordLink.href = discordReady;
+      discordLink.target = '_blank';
+      discordLink.rel = 'noopener';
+      discordLink.removeAttribute('role');
+      discordLink.removeAttribute('tabindex');
+      hideDiscordSoon();
+    } else {
+      discordLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        showDiscordSoon();
+      });
+      discordLink.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        showDiscordSoon();
+      });
+      document.addEventListener('click', function (e) {
+        if (!discordSoon || discordSoon.hidden) return;
+        if (discordLink.contains(e.target)) return;
+        hideDiscordSoon();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') hideDiscordSoon();
+      });
+    }
+  }
+
   var menuBtn = document.getElementById('menu-toggle');
   var menu = document.getElementById('nav-menu');
   var themeBtn = document.getElementById('theme-toggle');
