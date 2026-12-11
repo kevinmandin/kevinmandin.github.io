@@ -1,16 +1,16 @@
 /* Kevin Mandin site service worker (PWA).
    - Navigations / HTML: network-first, fall back to cached index.html when offline.
-   - Icons, photo, maple leaf background: cache-first (from precache).
+   - Icons, photo, ocean background: cache-first (from precache).
    - skyline.mp4 (and any range request) is never cached; it always goes to the network.
    Bump CACHE_VERSION whenever cached files change. */
-var CACHE_VERSION = 'km-pwa-v5';
+var CACHE_VERSION = 'km-pwa-v6';
 var CACHE_NAME = 'km-site-' + CACHE_VERSION;
 var OFFLINE_PAGE = '/index.html';
 
 var PRECACHE = [
   '/index.html',
   '/photo.jpg',
-  '/maple-leaf.jpg',
+  '/ocean.jpg',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-512.png',
@@ -21,7 +21,7 @@ var PRECACHE = [
 
 var CACHE_FIRST_FILES = [
   '/photo.jpg',
-  '/maple-leaf.jpg',
+  '/ocean.jpg',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-512.png',
