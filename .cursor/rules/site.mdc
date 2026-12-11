@@ -26,7 +26,6 @@ Keep the current site behavior intact unless the task asks to change it. That in
 - Headshot `photo.jpg`
 - LinkedIn, Instagram, and X links
 - Profile sections (about, experience, skills, education) and the light/dark theme toggle
-- 5×5 Minesweeper section `#game`
 - Install app button and the iOS Add to Home Screen hint
 - Connect with me popup (FormSubmit; a successful submit hides it, Skip hides it for 7 days)
 
