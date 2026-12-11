@@ -10,7 +10,7 @@ The page includes:
 
 - A hero whose background is a full-bleed photo of the ocean, `ocean.jpg`, with a dark scrim so the white title stays readable. The page wash behind the cards is a pale ocean in light mode and a deep ocean in dark mode. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are still in the repo and are not shown.
 - A headshot, `photo.jpg`.
-- Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), and [X](https://x.com/kevmandin).
+- Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), and [X](https://x.com/kevmandin), plus a **Connect on Discord** button. The invite or server address is the `DISCORD_URL` constant at the top of the page script in `index.html`. Leave that string empty until Kevin has a link: the button then shows “Discord coming soon” and does not navigate. A real http(s) URL opens in a new tab.
 - Profile sections for quick facts, About, Experience, Skills, and Education, plus a light/dark theme toggle (the choice is stored in `localStorage` as `km-theme`).
 - An **Install app** button, shown when the browser fires the install prompt, and a short iPhone hint that explains Share → Add to Home Screen.
 - A **Connect with me** popup. It asks for a name and email and posts them to FormSubmit. The endpoint is a random FormSubmit alias, so Kevin's email address stays off the page and out of the source. Keep that alias. After a successful submit the popup stays hidden; Skip hides it for 7 days.
@@ -37,7 +37,7 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v7`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `ocean.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v8`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `ocean.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
