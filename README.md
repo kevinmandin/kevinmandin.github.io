@@ -12,7 +12,6 @@ The page includes:
 - A headshot, `photo.jpg`.
 - Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), and [X](https://x.com/kevmandin).
 - Profile sections for quick facts, About, Experience, Skills, and Education, plus a light/dark theme toggle (the choice is stored in `localStorage` as `km-theme`).
-- A 5×5 Minesweeper section, `#game`, with 4 hidden mines. The first tap is always safe.
 - An **Install app** button, shown when the browser fires the install prompt, and a short iPhone hint that explains Share → Add to Home Screen.
 - A **Connect with me** popup. It asks for a name and email and posts them to FormSubmit. The endpoint is a random FormSubmit alias, so Kevin's email address stays off the page and out of the source. Keep that alias. After a successful submit the popup stays hidden; Skip hides it for 7 days.
 
@@ -38,7 +37,7 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v6`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `ocean.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v7`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `ocean.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
