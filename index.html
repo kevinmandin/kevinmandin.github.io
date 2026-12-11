@@ -44,8 +44,11 @@
     --navy: #0f2a44;
     --teal: #0f7a80;
     --teal-soft: #14868c;
-    --bg: #f8e6e2;
+    --bg: #e4f4f8;
     --bg-accent: #e4eef0;
+    --wash-a: rgba(64, 168, 196, 0.34);
+    --wash-b: rgba(36, 128, 176, 0.24);
+    --wash-c: rgba(110, 196, 210, 0.30);
     --surface: #ffffff;
     --surface-2: #f4f8f8;
     --text: #1a2834;
@@ -78,8 +81,11 @@
     --navy: #d7e6f2;
     --teal: #4ec7cd;
     --teal-soft: #3db8be;
-    --bg: #2a1212;
+    --bg: #071820;
     --bg-accent: #122030;
+    --wash-a: rgba(18, 92, 132, 0.55);
+    --wash-b: rgba(8, 48, 86, 0.48);
+    --wash-c: rgba(12, 108, 118, 0.42);
     --surface: #152333;
     --surface-2: #1b2c3e;
     --text: #e8eef3;
@@ -390,9 +396,9 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(circle at 20% 25%, rgba(196, 30, 30, 0.42) 0, transparent 32%),
-      radial-gradient(circle at 80% 35%, rgba(220, 70, 30, 0.36) 0, transparent 30%),
-      radial-gradient(circle at 45% 80%, rgba(160, 24, 24, 0.40) 0, transparent 34%);
+      radial-gradient(circle at 20% 25%, var(--wash-a) 0, transparent 32%),
+      radial-gradient(circle at 80% 35%, var(--wash-b) 0, transparent 30%),
+      radial-gradient(circle at 45% 80%, var(--wash-c) 0, transparent 34%);
     animation: page-drift 12s ease-in-out infinite alternate;
   }
   @keyframes page-drift {
@@ -807,14 +813,14 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .btn, .chevron, .downloads-chevron, .hamburger .hb, .hamburger .hb::before, .hamburger .hb::after { transition: none; }
   }
-  /* Maple leaf hero background */
+  /* Ocean hero background */
   .hero-video {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; z-index: 0; pointer-events: none;
+    object-fit: cover; object-position: center; z-index: 0; pointer-events: none;
   }
   .hero-shade {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(40, 8, 8, 0.48) 0%, rgba(50, 10, 10, 0.32) 55%, rgba(28, 6, 6, 0.62) 100%);
+    background: linear-gradient(180deg, rgba(4, 22, 40, 0.55) 0%, rgba(6, 28, 48, 0.36) 55%, rgba(3, 16, 32, 0.64) 100%);
   }
   .hero::before, .hero::after { display: none; }
   .hero .hero-inner { position: relative; z-index: 2; }
@@ -1257,7 +1263,7 @@
 </header>
 
 <section class="hero" id="top">
-  <img class="hero-video" src="maple-leaf.jpg" alt="" aria-hidden="true">
+  <img class="hero-video" src="ocean.jpg" alt="" aria-hidden="true">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="avatar-wrap">
