@@ -8,14 +8,32 @@ Everything a visitor sees is in `index.html`: one page, with its CSS and JavaScr
 
 The page includes:
 
-- A hero whose background is a full-bleed photo of the ocean, `ocean.jpg`, with a dark scrim so the white title stays readable. The page wash behind the cards is a pale ocean in light mode and a deep ocean in dark mode. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are still in the repo and are not shown.
+- A sticky header with the name, the free-backtests menu, the light/dark theme toggle (`localStorage` key `km-theme`), and a topic tab bar. The tabs are a row of pills: they scroll sideways on a phone and wrap on a wide screen. They are not a dropdown. One tab panel is visible at a time.
+- A hero on the About tab. Its background is a full-bleed photo of the ocean, `ocean.jpg`, with a dark scrim so the white title stays readable. The page wash behind the cards is a pale ocean in light mode and a deep ocean in dark mode. Other tabs use a shorter banner of the same photo. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are still in the repo and are not shown.
 - A headshot, `photo.jpg`.
-- Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), and [X](https://x.com/kevmandin), plus a **Connect on Discord** button. The invite or server address is the `DISCORD_URL` constant at the top of the page script in `index.html`. Leave that string empty until Kevin has a link: the button then shows “Discord coming soon” and does not navigate. A real http(s) URL opens in a new tab.
-- Profile sections for quick facts, About, Experience, Skills, and Education, plus a light/dark theme toggle (the choice is stored in `localStorage` as `km-theme`).
+- Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), [X](https://x.com/kevmandin), and [YouTube](https://www.youtube.com/@BCLife-ky), plus a **Connect on Discord** button. The invite or server address is the `DISCORD_URL` constant at the top of the page script in `index.html`. Leave that string empty until Kevin has a link: the button then shows “Discord coming soon” and does not navigate. A real http(s) URL opens in a new tab. The same button is on the About hero and on the Connect tab.
 - An **Install app** button, shown when the browser fires the install prompt, and a short iPhone hint that explains Share → Add to Home Screen.
-- A **Connect with me** popup. It asks for a name and email and posts them to FormSubmit. The endpoint is a random FormSubmit alias, so Kevin's email address stays off the page and out of the source. Keep that alias. After a successful submit the popup stays hidden; Skip hides it for 7 days.
+- A **Connect with me** popup. It asks for a name and email and posts them to FormSubmit. The endpoint is a random FormSubmit alias, so Kevin's email address stays off the page and out of the source. Keep that alias. After a successful submit the popup stays hidden; Skip hides it for 7 days. The Connect tab has a button that opens the same popup.
 
-`index.html` also understands two query parameters used for demos: `?demo=preview` (light theme, motion settled) and `?demo=open` (same, with the menu open and the page scrolled to Experience). Those are flags on the live page, not separate files.
+### Tabs
+
+| Tab | Hash | What's there |
+| --- | --- | --- |
+| About | `#about` | Hero, quick facts, a short intro, quote of the day |
+| Work | `#work` | Where he's headed, the day-to-day work, tools, experience, skills, education, CPA tracker |
+| Learning | `#learning` | What he's learning, and a lab that says projects are coming soon |
+| Markets | `#markets` | Trending Stocks on X, the markets he follows, a not-financial-advice note |
+| Videos | `#videos` | B.C. Life and Gambit Kingx |
+| Sports & Games | `#sports` | Leagues, CS2, tennis, now playing / now watching |
+| Fitness | `#fitness` | The end-of-2026 health reset, goals, favourite walk spot |
+| Kitchen | `#kitchen` | Home cooking, with placeholder art to swap for his own photos |
+| Connect | `#connect` | Socials, Discord, ask-me list, the connect popup |
+
+Older hashes still open the right tab: `#experience`, `#skills`, and `#education` open Work and move to that block. `#top` opens About. `#lab` opens Learning at the lab card. Arrow keys move between tabs once focus is on the tab bar.
+
+A few lines are meant to be edited in the `EASY EDITS` block at the top of the page script: now playing, now watching, fitness goals, and the walk spot. Leave them blank to keep the placeholders. Kitchen photos are swapped by replacing the placeholder block in each card with `<img class="plate-photo" ...>`.
+
+`index.html` also understands two query parameters used for demos: `?demo=preview` (light theme, motion settled) and `?demo=open` (same, Work tab open, scrolled to Experience). Those are flags on the live page, not separate files.
 
 ### PWA files
 
@@ -37,7 +55,7 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v8`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `ocean.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v9`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `ocean.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
